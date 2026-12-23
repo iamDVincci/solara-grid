@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 660" width="880" height="660">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F1F4F3"/>
+      <stop offset="100%" stop-color="#E4E9E7"/>
+    </linearGradient>
+    <linearGradient id="chassis" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D5DCDA"/>
+      <stop offset="48%" stop-color="#B9C3C0"/>
+      <stop offset="100%" stop-color="#99A5A1"/>
+    </linearGradient>
+    <linearGradient id="darkPanel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#212927"/>
+      <stop offset="100%" stop-color="#101715"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="24" stdDeviation="20" flood-color="#101715" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <rect width="880" height="660" fill="url(#bg)"/>
+  <g stroke="rgba(16,23,21,0.09)" stroke-width="1">
+    <line x1="88" y1="84" x2="792" y2="84"/>
+    <line x1="88" y1="576" x2="792" y2="576"/>
+    <line x1="88" y1="84" x2="88" y2="576"/>
+    <line x1="792" y1="84" x2="792" y2="576"/>
+  </g>
+
+  <ellipse cx="440" cy="540" rx="220" ry="16" fill="rgba(16,23,21,0.12)"/>
+
+  <!-- Hybrid Smart Inverter -->
+  <g filter="url(#shadow)" transform="translate(216, 136)">
+    <!-- Machined top heatsink fins -->
+    <g fill="#5B6764">
+      <rect x="24" y="0" width="8" height="32"/>
+      <rect x="44" y="0" width="8" height="32"/>
+      <rect x="64" y="0" width="8" height="32"/>
+      <rect x="84" y="0" width="8" height="32"/>
+      <rect x="104" y="0" width="8" height="32"/>
+      <rect x="124" y="0" width="8" height="32"/>
+      <rect x="144" y="0" width="8" height="32"/>
+      <rect x="164" y="0" width="8" height="32"/>
+      <rect x="184" y="0" width="8" height="32"/>
+      <rect x="204" y="0" width="8" height="32"/>
+      <rect x="224" y="0" width="8" height="32"/>
+      <rect x="244" y="0" width="8" height="32"/>
+      <rect x="264" y="0" width="8" height="32"/>
+      <rect x="284" y="0" width="8" height="32"/>
+      <rect x="304" y="0" width="8" height="32"/>
+      <rect x="324" y="0" width="8" height="32"/>
+      <rect x="344" y="0" width="8" height="32"/>
+      <rect x="364" y="0" width="8" height="32"/>
+      <rect x="384" y="0" width="8" height="32"/>
+      <rect x="404" y="0" width="8" height="32"/>
+      <rect x="424" y="0" width="8" height="32"/>
+    </g>
+
+    <!-- Anodized aluminum housing -->
+    <rect x="0" y="22" width="448" height="334" rx="6" fill="url(#chassis)" stroke="rgba(16,23,21,0.14)" stroke-width="1.5"/>
+
+    <!-- Recessed dark glass instrument band -->
+    <rect x="28" y="54" width="392" height="126" rx="4" fill="url(#darkPanel)"/>
+
+    <!-- Minimal readout graphics inside glass band -->
+    <g fill="#FFFFFF" font-family="sans-serif">
+      <text x="58" y="96" font-size="11" fill="#9EB0AA" letter-spacing="1.5">PV INPUT</text>
+      <text x="58" y="130" font-size="30" font-weight="700" fill="#FBBF24">9.8 kW</text>
+      <line x1="196" y1="78" x2="196" y2="152" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+      <text x="220" y="96" font-size="11" fill="#9EB0AA" letter-spacing="1.5">ISLANDING</text>
+      <text x="220" y="130" font-size="30" font-weight="700" fill="#5EEAD4">0.008 s</text>
+    </g>
+    <circle cx="386" cy="116" r="7" fill="#0D9488"/>
+
+    <!-- Lower machined vertical cooling ribs -->
+    <g fill="rgba(16,23,21,0.12)">
+      <rect x="28" y="206" width="392" height="3"/>
+      <rect x="28" y="222" width="392" height="3"/>
+      <rect x="28" y="238" width="392" height="3"/>
+      <rect x="28" y="254" width="392" height="3"/>
+      <rect x="28" y="270" width="392" height="3"/>
+      <rect x="28" y="286" width="392" height="3"/>
+    </g>
+
+    <!-- Bottom conduit ports (3 MPPT + AC + DC) -->
+    <g fill="#1F2725">
+      <rect x="64" y="356" width="22" height="22" rx="2"/>
+      <rect x="114" y="356" width="22" height="22" rx="2"/>
+      <rect x="164" y="356" width="22" height="22" rx="2"/>
+      <rect x="292" y="356" width="32" height="22" rx="2"/>
+      <rect x="352" y="356" width="32" height="22" rx="2"/>
+    </g>
+    <circle cx="75" cy="367" r="4" fill="#D97706"/>
+    <circle cx="125" cy="367" r="4" fill="#D97706"/>
+    <circle cx="175" cy="367" r="4" fill="#0D9488"/>
+  </g>
+
+  <g stroke="rgba(16,23,21,0.28)" stroke-width="1" fill="#52605C" font-family="sans-serif" font-size="11" letter-spacing="1.2">
+    <line x1="216" y1="598" x2="664" y2="598"/>
+    <line x1="216" y1="590" x2="216" y2="606"/>
+    <line x1="664" y1="590" x2="664" y2="606"/>
+    <text x="440" y="618" text-anchor="middle" stroke="none">15 KVA TRIPLE-MPPT HYBRID INVERTER  /  IP65</text>
+  </g>
+</svg>

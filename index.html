@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F4F6F5">
+  <title>Solara Grid | Silent Solar &amp; Storage Autonomy</title>
+  <meta name="description" content="Architectural solar arrays, LFP battery vaults, and bidirectional EV charging engineered for Nigerian Band A reliability and global home autonomy.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <a href="#top" class="brand" aria-label="Solara Grid home">SOLARA GRID</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#autonomy">Autonomy</a>
+      <a href="#calculator">Calculator</a>
+      <a href="#hardware">Hardware</a>
+      <a href="#reserve">Reserve</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="saved-btn" id="open-kits" aria-controls="kits-drawer">
+        <span>Saved Kits</span>
+        <span class="saved-count" data-kits-count>0</span>
+      </button>
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a href="#autonomy">Autonomy</a>
+      <a href="#calculator">Calculator</a>
+      <a href="#hardware">Hardware</a>
+      <a href="#reserve">Reserve</a>
+    </nav>
+  </div>
+
+  <main id="top">
+    <!-- 300vh Pinned Day-to-Night Solar Autonomy Scroll Theater -->
+    <section class="autonomy-theater" id="autonomy" aria-label="Day to night solar autonomy">
+      <div class="autonomy-sticky">
+        <div class="hero-plates" aria-hidden="true">
+          <img src="./assets/hero-day.webp" alt="" class="plate-img plate-day" id="plate-day" loading="eager">
+          <img src="./assets/hero-night.webp" alt="" class="plate-img plate-night" id="plate-night" loading="eager">
+          <div class="twilight-glaze" id="twilight-glaze"></div>
+          <div class="wipe-line" id="wipe-line"></div>
+          <div class="hero-scrim"></div>
+        </div>
+
+        <div class="shell hero-content">
+          <div class="hero-copy">
+            <h1>Silent power from sunrise to midnight.</h1>
+            <p class="hero-lead">Architectural rooftop solar, LFP storage vaults, and bidirectional EV charging engineered to eliminate diesel noise and grid outages.</p>
+            <a href="#calculator" class="btn-primary">Size your home kit</a>
+          </div>
+
+          <aside class="flow-panel" aria-label="Live energy flow">
+            <div class="flow-top">
+              <strong id="phase-time">06:30</strong>
+              <span id="phase-title">Dawn Harvest</span>
+            </div>
+
+            <svg viewBox="0 0 320 124" class="flow-svg" id="flow-svg" role="img" aria-label="Solar to battery to home energy flow diagram">
+              <line x1="60" y1="62" x2="152" y2="62" stroke="rgba(255,255,255,0.22)" stroke-width="2"></line>
+              <line x1="168" y1="62" x2="260" y2="62" stroke="rgba(255,255,255,0.22)" stroke-width="2"></line>
+              <path id="path-solar" d="M 60 62 L 152 62" stroke="#D97706" stroke-width="3" stroke-dasharray="6 6"></path>
+              <path id="path-battery" d="M 168 62 L 260 62" stroke="#0D9488" stroke-width="3" stroke-dasharray="6 6"></path>
+
+              <circle cx="44" cy="62" r="24" fill="rgba(16,23,21,0.78)" stroke="#D97706" stroke-width="1.5"></circle>
+              <text x="44" y="59" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="600">Solar</text>
+              <text x="44" y="74" text-anchor="middle" fill="#FBBF24" font-size="10" id="svg-solar-kw">3.4 kW</text>
+
+              <circle cx="160" cy="62" r="28" fill="rgba(16,23,21,0.86)" stroke="#0D9488" stroke-width="1.8"></circle>
+              <text x="160" y="59" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="600">Vault</text>
+              <text x="160" y="74" text-anchor="middle" fill="#5EEAD4" font-size="10" id="svg-bat-pct">58%</text>
+
+              <circle cx="276" cy="62" r="24" fill="rgba(16,23,21,0.78)" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"></circle>
+              <text x="276" y="59" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="600">Home</text>
+              <text x="276" y="74" text-anchor="middle" fill="#FFFFFF" font-size="10" id="svg-home-kw">1.8 kW</text>
+            </svg>
+
+            <p class="flow-note" id="phase-note">Morning irradiance begins charging the LFP vault while running baseline home circuits.</p>
+
+            <div class="phase-track">
+              <div class="phase-fill" id="phase-fill"></div>
+            </div>
+
+            <div class="seg-group seg-dark is-full" role="radiogroup" aria-label="Select time of day phase">
+              <label class="seg-item">
+                <input type="radio" name="day-phase" value="0" checked>
+                <span>06:30</span>
+              </label>
+              <label class="seg-item">
+                <input type="radio" name="day-phase" value="1">
+                <span>13:00</span>
+              </label>
+              <label class="seg-item">
+                <input type="radio" name="day-phase" value="2">
+                <span>18:45</span>
+              </label>
+              <label class="seg-item">
+                <input type="radio" name="day-phase" value="3">
+                <span>23:30</span>
+              </label>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Appliance Load Calculator -->
+    <section class="section-band" id="calculator">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <h2>Home appliance load calculator</h2>
+            <p class="section-lead">Model real Nigerian Band A tariff and diesel replacement savings or switch to international grid rates.</p>
+          </div>
+          <div class="seg-group" role="radiogroup" aria-label="Select market tariff">
+            <label class="seg-item">
+              <input type="radio" name="market" value="ng" checked>
+              <span>Nigeria (Band A)</span>
+            </label>
+            <label class="seg-item">
+              <input type="radio" name="market" value="intl">
+              <span>International</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="preset-bar">
+          <span class="preset-label">Home preset</span>
+          <div class="seg-group" role="radiogroup" aria-label="Choose home preset">
+            <label class="seg-item">
+              <input type="radio" name="preset" value="lagos3" checked>
+              <span>Lagos 3-Bed</span>
+            </label>
+            <label class="seg-item">
+              <input type="radio" name="preset" value="lekkiEv">
+              <span>Lekki Villa + EV</span>
+            </label>
+            <label class="seg-item">
+              <input type="radio" name="preset" value="abujaStudio">
+              <span>Abuja Studio</span>
+            </label>
+            <label class="seg-item">
+              <input type="radio" name="preset" value="custom">
+              <span>Custom</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-left">
+            <div class="appliance-list" id="appliance-list"></div>
+
+            <div class="slider-stack">
+              <div class="slider-group">
+                <div class="slider-head">
+                  <label for="reserve-range">Off-grid backup reserve</label>
+                  <span class="tabular" id="reserve-val">16 hours</span>
+                </div>
+                <input type="range" id="reserve-range" min="8" max="36" step="2" value="16">
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-head">
+                  <label for="outage-range">Daily grid outage or generator runtime</label>
+                  <span class="tabular" id="outage-val">10 hours</span>
+                </div>
+                <input type="range" id="outage-range" min="4" max="20" step="1" value="10">
+              </div>
+            </div>
+          </div>
+
+          <aside class="calc-readout" aria-label="Recommended solar kit summary">
+            <div class="readout-top">
+              <span class="readout-label">Recommended configuration</span>
+              <h3 class="kit-name" id="rec-kit-name">Solara Home 10kVA / 20kWh</h3>
+              <p class="kit-price tabular" id="rec-kit-price">₦14,800,000</p>
+            </div>
+
+            <dl class="ledger-rows">
+              <div><dt>Estimated peak load</dt><dd class="tabular" id="rec-peak">0.0 kW</dd></div>
+              <div><dt>Daily consumption</dt><dd class="tabular" id="rec-daily">0.0 kWh</dd></div>
+              <div><dt>Monthly fuel and grid savings</dt><dd class="tabular is-emerald" id="rec-savings">₦0</dd></div>
+              <div><dt>Annual diesel avoided</dt><dd class="tabular" id="rec-diesel">0 L</dd></div>
+              <div><dt>Projected payback</dt><dd class="tabular" id="rec-payback">0 months</dd></div>
+            </dl>
+
+            <div class="chart-wrap">
+              <div class="chart-head">
+                <span>24-hour solar output vs battery reserve</span>
+                <span class="chart-key">Solar (amber) / SOC (emerald)</span>
+              </div>
+              <svg viewBox="0 0 460 190" id="load-chart-svg" class="load-chart-svg" role="img" aria-label="24-hour solar generation and battery state of charge curve"></svg>
+            </div>
+
+            <button type="button" class="btn-primary full-width" id="reserve-kit-btn">Reserve recommended kit</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hardware Architecture Breakdown -->
+    <section class="section-band is-tint" id="hardware">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <h2>Hardware architecture</h2>
+            <p class="section-lead">Every Solara Grid installation pairs industrial aluminum enclosures with silent passive thermal management.</p>
+          </div>
+          <div class="seg-group" role="radiogroup" aria-label="Select hardware component">
+            <label class="seg-item">
+              <input type="radio" name="hw-tab" value="panel" checked>
+              <span>Bifacial Roof Array</span>
+            </label>
+            <label class="seg-item">
+              <input type="radio" name="hw-tab" value="battery">
+              <span>LFP Battery Vault</span>
+            </label>
+            <label class="seg-item">
+              <input type="radio" name="hw-tab" value="charger">
+              <span>Bidirectional EV Charger</span>
+            </label>
+            <label class="seg-item">
+              <input type="radio" name="hw-tab" value="inverter">
+              <span>Hybrid Smart Inverter</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="hw-grid">
+          <div class="hw-media">
+            <img src="./assets/hw-panel.svg" alt="Matte black bifacial monocrystalline solar panel" id="hw-img" loading="lazy">
+          </div>
+          <div class="hw-details">
+            <h3 class="hw-title" id="hw-title">Bifacial Roof Array</h3>
+            <p class="hw-copy" id="hw-copy">All-black monocrystalline N-type modules engineered to harvest reflected roof light and maintain peak output across high equatorial ambient temperatures.</p>
+            <dl class="ledger-rows" id="hw-specs"></dl>
+            <label class="addon-toggle">
+              <input type="checkbox" id="hw-addon-check">
+              <span id="hw-addon-label">Include extended coastal mounting and 25-year output care</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Site Survey & Reservation -->
+    <section class="section-band" id="reserve">
+      <div class="shell reserve-grid">
+        <div class="reserve-info">
+          <h2>Book a site survey and lock pricing</h2>
+          <p class="section-lead">Engineering teams complete roof shading scans and distribution-board audits within 72 hours of request.</p>
+          <div class="attached-kit">
+            <span>Selected kit</span>
+            <strong id="form-kit-summary">Solara Home 10kVA / 20kWh</strong>
+            <span class="tabular" id="form-kit-price">₦14,800,000</span>
+          </div>
+        </div>
+
+        <form class="reserve-form" id="reserve-form" novalidate>
+          <div class="form-row-two">
+            <div class="field">
+              <label for="res-name">Full name</label>
+              <input type="text" id="res-name" required placeholder="Tunde Balogun">
+            </div>
+            <div class="field">
+              <label for="res-email">Email address</label>
+              <input type="email" id="res-email" required placeholder="tunde@residence.ng">
+            </div>
+          </div>
+          <div class="form-row-two">
+            <div class="field">
+              <label for="res-phone">Phone number</label>
+              <input type="tel" id="res-phone" required placeholder="+234 809 000 1122">
+            </div>
+            <div class="field">
+              <label for="res-city">Installation city</label>
+              <select id="res-city">
+                <option value="Lagos">Lagos</option>
+                <option value="Abuja">Abuja</option>
+                <option value="Port Harcourt">Port Harcourt</option>
+                <option value="London">London</option>
+                <option value="Austin">Austin</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">Confirm reservation request</button>
+          <p class="form-status" id="res-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <p class="footer-brand">SOLARA GRID</p>
+          <p>Clean architectural power and silent LFP storage systems engineered for dependable year-round residential autonomy.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Engineering guarantees</h3>
+          <p>15-year inverter warranty</p>
+          <p>10-year LFP vault cycle guarantee</p>
+          <p>IP65 coastal weather sealing</p>
+        </div>
+        <div class="footer-col">
+          <h3>Product dispatch</h3>
+          <form class="newsletter-form" id="newsletter-form" novalidate>
+            <label for="newsletter-email" class="sr-only">Email for firmware and kit updates</label>
+            <input type="email" id="newsletter-email" placeholder="you@domain.com" required>
+            <button type="submit" class="btn-primary">Join</button>
+          </form>
+          <p class="form-status" id="newsletter-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="giant-wordmark" id="giant-wordmark" aria-hidden="true">SOLARA GRID</div>
+    </div>
+  </footer>
+
+  <div class="drawer-scrim" id="drawer-scrim" hidden></div>
+
+  <aside class="drawer" id="kits-drawer" aria-hidden="true" aria-label="Saved kit reservations">
+    <div class="drawer-head">
+      <h3>Saved kits</h3>
+      <button type="button" class="outline-btn" id="close-kits-drawer">Close</button>
+    </div>
+    <div class="drawer-body" id="kits-list"></div>
+    <div class="drawer-foot">
+      <button type="button" class="outline-btn full-width" id="clear-kits-btn">Clear saved kits</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./script.js" defer></script>
+</body>
+</html>

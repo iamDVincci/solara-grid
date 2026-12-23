@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 660" width="880" height="660">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F1F4F3"/>
+      <stop offset="100%" stop-color="#E4E9E7"/>
+    </linearGradient>
+    <linearGradient id="graphite" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2D3533"/>
+      <stop offset="55%" stop-color="#19201E"/>
+      <stop offset="100%" stop-color="#0F1412"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3E4845"/>
+      <stop offset="100%" stop-color="#242C2A"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#101715" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <rect width="880" height="660" fill="url(#bg)"/>
+  <g stroke="rgba(16,23,21,0.09)" stroke-width="1">
+    <line x1="88" y1="84" x2="792" y2="84"/>
+    <line x1="88" y1="576" x2="792" y2="576"/>
+    <line x1="88" y1="84" x2="88" y2="576"/>
+    <line x1="792" y1="84" x2="792" y2="576"/>
+  </g>
+
+  <ellipse cx="440" cy="542" rx="160" ry="14" fill="rgba(16,23,21,0.12)"/>
+
+  <!-- Coiled Type-2 charging cable behind wallbox -->
+  <g fill="none" stroke="#181F1D" stroke-width="12" stroke-linecap="round">
+    <path d="M 380 410 C 310 470, 320 538, 440 538 C 560 538, 570 462, 502 406"/>
+    <path d="M 392 418 C 336 468, 344 520, 440 520 C 536 520, 544 462, 488 416" stroke="#232B29" stroke-width="10"/>
+  </g>
+
+  <!-- EV Wallbox -->
+  <g filter="url(#shadow)" transform="translate(324, 128)">
+    <!-- Beveled rear plate -->
+    <polygon points="210,16 244,34 244,316 210,298" fill="url(#side)"/>
+    <!-- Front monolithic face -->
+    <rect x="0" y="8" width="212" height="292" rx="10" fill="url(#graphite)" stroke="rgba(255,255,255,0.12)" stroke-width="1.2"/>
+
+    <!-- Subtle glass center inset -->
+    <rect x="18" y="28" width="176" height="252" rx="6" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+
+    <!-- Status light bar (amber + emerald dual indicator) -->
+    <rect x="44" y="102" width="124" height="5" rx="2.5" fill="#0B0F0E"/>
+    <rect x="44" y="102" width="76" height="5" rx="2.5" fill="#0D9488"/>
+    <rect x="122" y="102" width="46" height="5" rx="2.5" fill="#D97706"/>
+
+    <!-- Tactile dock recess -->
+    <rect x="66" y="162" width="80" height="84" rx="8" fill="#101614" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+    <circle cx="106" cy="204" r="22" fill="#19211F" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+    <circle cx="98" cy="197" r="3" fill="#52605C"/>
+    <circle cx="114" cy="197" r="3" fill="#52605C"/>
+    <circle cx="95" cy="209" r="3" fill="#52605C"/>
+    <circle cx="106" cy="212" r="3" fill="#52605C"/>
+    <circle cx="117" cy="209" r="3" fill="#52605C"/>
+
+    <!-- Bottom cable gland -->
+    <rect x="92" y="300" width="28" height="16" rx="3" fill="#1C2321"/>
+  </g>
+
+  <g stroke="rgba(16,23,21,0.28)" stroke-width="1" fill="#52605C" font-family="sans-serif" font-size="11" letter-spacing="1.2">
+    <line x1="324" y1="598" x2="556" y2="598"/>
+    <line x1="324" y1="590" x2="324" y2="606"/>
+    <line x1="556" y1="590" x2="556" y2="606"/>
+    <text x="440" y="618" text-anchor="middle" stroke="none">7.2 / 11 KW BIDIRECTIONAL V2H CHARGER</text>
+  </g>
+</svg>

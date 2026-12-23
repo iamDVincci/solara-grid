@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 660" width="880" height="660">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F1F4F3"/>
+      <stop offset="100%" stop-color="#E4E9E7"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E2B2A"/>
+      <stop offset="45%" stop-color="#0E1413"/>
+      <stop offset="70%" stop-color="#182422"/>
+      <stop offset="100%" stop-color="#0B100F"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="32%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+      <stop offset="65%" stop-color="#0D9488" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3E4745"/>
+      <stop offset="50%" stop-color="#1C2220"/>
+      <stop offset="100%" stop-color="#2E3634"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="26" stdDeviation="24" flood-color="#101715" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <rect width="880" height="660" fill="url(#bg)"/>
+
+  <!-- Subtle architectural studio hairlines -->
+  <g stroke="rgba(16,23,21,0.09)" stroke-width="1">
+    <line x1="88" y1="84" x2="792" y2="84"/>
+    <line x1="88" y1="576" x2="792" y2="576"/>
+    <line x1="88" y1="84" x2="88" y2="576"/>
+    <line x1="792" y1="84" x2="792" y2="576"/>
+  </g>
+
+  <!-- Floor shadow -->
+  <ellipse cx="440" cy="542" rx="250" ry="18" fill="rgba(16,23,21,0.12)"/>
+
+  <!-- Angled Bifacial Panel Elevation -->
+  <g filter="url(#shadow)" transform="translate(150, 128)">
+    <!-- Mounting rail underside -->
+    <polygon points="48,382 532,382 558,402 22,402" fill="#2A3230"/>
+    <rect x="115" y="396" width="18" height="20" fill="#1E2523"/>
+    <rect x="447" y="396" width="18" height="20" fill="#1E2523"/>
+
+    <!-- Anodized frame -->
+    <polygon points="42,20 538,20 578,386 2,386" fill="url(#frame)"/>
+    <!-- Inner cell array glass -->
+    <polygon points="56,34 524,34 560,372 20,372" fill="url(#glass)"/>
+
+    <!-- N-type bifacial cell grid (6 columns x 10 rows perspective-aligned) -->
+    <g stroke="rgba(168,194,188,0.22)" stroke-width="1.2">
+      <line x1="134" y1="34" x2="110" y2="372"/>
+      <line x1="212" y1="34" x2="200" y2="372"/>
+      <line x1="290" y1="34" x2="290" y2="372"/>
+      <line x1="368" y1="34" x2="380" y2="372"/>
+      <line x1="446" y1="34" x2="470" y2="372"/>
+
+      <line x1="51" y1="68" x2="529" y2="68"/>
+      <line x1="47" y1="102" x2="533" y2="102"/>
+      <line x1="43" y1="136" x2="537" y2="136"/>
+      <line x1="39" y1="170" x2="541" y2="170"/>
+      <line x1="35" y1="204" x2="545" y2="204"/>
+      <line x1="31" y1="238" x2="549" y2="238"/>
+      <line x1="27" y1="272" x2="553" y2="272"/>
+      <line x1="24" y1="306" x2="556" y2="306"/>
+      <line x1="21" y1="340" x2="559" y2="340"/>
+    </g>
+
+    <!-- Fine silver micro-busbars -->
+    <g stroke="rgba(255,255,255,0.09)" stroke-width="0.7">
+      <line x1="95" y1="34" x2="65" y2="372"/>
+      <line x1="173" y1="34" x2="155" y2="372"/>
+      <line x1="251" y1="34" x2="245" y2="372"/>
+      <line x1="329" y1="34" x2="335" y2="372"/>
+      <line x1="407" y1="34" x2="425" y2="372"/>
+      <line x1="485" y1="34" x2="515" y2="372"/>
+    </g>
+
+    <!-- Diagonal glass sheen -->
+    <polygon points="56,34 524,34 560,372 20,372" fill="url(#sheen)"/>
+    <!-- Bottom solar amber accent notch -->
+    <rect x="266" y="376" width="48" height="3" fill="#D97706"/>
+  </g>
+
+  <!-- Minimal CAD dimension hairlines -->
+  <g stroke="rgba(16,23,21,0.28)" stroke-width="1" fill="#52605C" font-family="sans-serif" font-size="11" letter-spacing="1.2">
+    <line x1="152" y1="598" x2="728" y2="598"/>
+    <line x1="152" y1="590" x2="152" y2="606"/>
+    <line x1="728" y1="590" x2="728" y2="606"/>
+    <text x="440" y="618" text-anchor="middle" stroke="none">1134 MM  /  2278 MM  N-TYPE BIFACIAL ARRAY</text>
+  </g>
+</svg>
